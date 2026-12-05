@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 12%;
+
+    --primary: 212 72% 26%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 152 45% 38%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 12% 50%;
+
+    --accent: 45 90% 52%;
+    --accent-foreground: 210 25% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 90%;
+    --input: 210 18% 90%;
+    --ring: 212 72% 26%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 210 20% 96%;
+    --sidebar-foreground: 210 25% 12%;
+    --sidebar-primary: 212 72% 26%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 93%;
+    --sidebar-accent-foreground: 210 25% 12%;
+    --sidebar-border: 210 18% 90%;
+    --sidebar-ring: 212 72% 26%;
+
+    /* Custom tokens */
+    --hero-overlay: 212 72% 16%;
+    --section-alt: 210 25% 97%;
+    --gold: 45 90% 52%;
+    --green: 152 45% 38%;
+    --navy: 212 72% 20%;
+
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 210 20% 96%;
+    --card: 210 25% 12%;
+    --card-foreground: 210 20% 96%;
+    --popover: 210 25% 12%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 212 65% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 40% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 18%;
+    --muted-foreground: 210 12% 60%;
+    --accent: 45 85% 55%;
+    --accent-foreground: 210 25% 8%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 22%;
+    --input: 210 20% 22%;
+    --ring: 212 65% 50%;
+    --sidebar-background: 210 25% 10%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 212 65% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 15%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 210 20% 22%;
+    --sidebar-ring: 212 65% 50%;
+    --hero-overlay: 212 72% 10%;
+    --section-alt: 210 25% 10%;
+    --gold: 45 85% 55%;
+    --green: 152 40% 45%;
+    --navy: 212 72% 14%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Merriweather', serif;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+  .container-narrow {
+    @apply mx-auto max-w-6xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  .gold-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-1 after:w-full after:bg-accent after:rounded-full;
+  }
+}
+
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-scroll-x {
+  animation: scroll-x 20s linear infinite;
+}
+
+/* ── Organigrama effects ── */
+@keyframes rotate-border {
+  0% { --border-angle: 0deg; }
+  100% { --border-angle: 360deg; }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.organigrama-border-glow {
+  background: conic-gradient(
+    from var(--border-angle),
+    hsl(var(--primary)) 0%,
+    hsl(var(--accent)) 25%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--primary)) 75%,
+    hsl(var(--accent)) 100%
+  );
+  animation: rotate-border 4s linear infinite;
+}
+
+.organigrama-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsl(var(--primary-foreground) / 0.08) 45%,
+    hsl(var(--primary-foreground) / 0.15) 50%,
+    hsl(var(--primary-foreground) / 0.08) 55%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  background-position: 200% 0;
+  transition: background-position 0s;
+}
+
+.group:hover .organigrama-shine {
+  background-position: -50% 0;
+  transition: background-position 0.8s ease;
+}
+
+/* ── Founder card effects ── */
+.founder-border-glow {
+  background: conic-gradient(
+    from var(--border-angle),
+    hsl(var(--primary)) 0%,
+    hsl(var(--accent)) 25%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--accent)) 75%,
+    hsl(var(--primary)) 100%
+  );
+  animation: rotate-border 3s linear infinite;
+}
+
+.founder-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsl(var(--primary-foreground) / 0.1) 45%,
+    hsl(var(--primary-foreground) / 0.2) 50%,
+    hsl(var(--primary-foreground) / 0.1) 55%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  background-position: 200% 0;
+  transition: background-position 0s;
+}
+
+.group:hover .founder-shine,
+*:hover > .founder-shine {
+  background-position: -50% 0;
+  transition: background-position 0.6s ease;
+}
+
+/* ── Counter card effects ── */
+.counter-border-glow {
+  background: conic-gradient(
+    from var(--border-angle),
+    hsl(var(--primary)) 0%,
+    hsl(var(--accent)) 25%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--accent)) 75%,
+    hsl(var(--primary)) 100%
+  );
+  animation: rotate-border 3s linear infinite;
+}
+
+.counter-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsl(var(--primary-foreground) / 0.08) 45%,
+    hsl(var(--primary-foreground) / 0.18) 50%,
+    hsl(var(--primary-foreground) / 0.08) 55%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  background-position: 200% 0;
+  transition: background-position 0s;
+}
+
+.group:hover .counter-shine {
+  background-position: -50% 0;
+  transition: background-position 0.6s ease;
+}
+
+/* ── Value card effects ── */
+.value-border-glow {
+  background: conic-gradient(
+    from var(--border-angle),
+    hsl(var(--primary)) 0%,
+    hsl(var(--accent)) 25%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--accent)) 75%,
+    hsl(var(--primary)) 100%
+  );
+  animation: rotate-border 4s linear infinite;
+}
+
+.value-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsl(var(--primary-foreground) / 0.06) 45%,
+    hsl(var(--primary-foreground) / 0.12) 50%,
+    hsl(var(--primary-foreground) / 0.06) 55%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  background-position: 200% 0;
+  transition: background-position 0s;
+}
+
+.group:hover .value-shine,
+*:hover > .value-shine {
+  background-position: -50% 0;
+  transition: background-position 0.7s ease;
+}
+
+/* ── Area card effects ── */
+.area-border-glow {
+  background: conic-gradient(
+    from var(--border-angle),
+    hsl(var(--primary)) 0%,
+    hsl(var(--accent)) 25%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--accent)) 75%,
+    hsl(var(--primary)) 100%
+  );
+  animation: rotate-border 3.5s linear infinite;
+}
+
+.area-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsl(var(--primary-foreground) / 0.08) 45%,
+    hsl(var(--primary-foreground) / 0.15) 50%,
+    hsl(var(--primary-foreground) / 0.08) 55%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  background-position: 200% 0;
+  transition: background-position 0s;
+}
+
+.group:hover .area-shine,
+*:hover > .area-shine {
+  background-position: -50% 0;
+  transition: background-position 0.65s ease;
+}
+
+/* ── Hero badge shimmer ── */
+@keyframes shimmer-slide {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 8px hsl(var(--gold) / 0.4), 0 0 20px hsl(var(--gold) / 0.15); }
+  50% { text-shadow: 0 0 16px hsl(var(--gold) / 0.7), 0 0 40px hsl(var(--gold) / 0.3); }
+}
+
+.shimmer-text-hero {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--gold)) 0%,
+    hsl(45 95% 70%) 25%,
+    hsl(var(--gold)) 50%,
+    hsl(45 95% 70%) 75%,
+    hsl(var(--gold)) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-slide 3s linear infinite, glow-pulse 2s ease-in-out infinite;
+  font-weight: 700;
+}
+
+/* ── Tax Quest launch effects ── */
+@keyframes firework-spark {
+  0% {
+    transform: rotate(var(--spark-angle)) translateX(0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: rotate(var(--spark-angle)) translateX(var(--spark-radius)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.firework-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  transform-origin: center;
+  opacity: 0;
+  animation: firework-spark 1.15s ease-out forwards;
+}
+
+@keyframes digit-roll {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.digit-roll {
+  animation: digit-roll 0.35s ease-out;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes promo-glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px -12px hsl(var(--primary) / 0.35), 0 0 0 1px hsl(var(--primary) / 0.15);
+  }
+  50% {
+    box-shadow: 0 18px 50px -12px hsl(var(--primary) / 0.5), 0 0 0 1px hsl(var(--gold) / 0.35);
+  }
+}
+
+.promo-glow {
+  animation: promo-glow-pulse 4s ease-in-out infinite;
+}
+
+.badge-shine {
+  background-image: linear-gradient(
+    100deg,
+    hsl(var(--gold) / 0.15) 40%,
+    hsl(var(--gold) / 0.45) 50%,
+    hsl(var(--gold) / 0.15) 60%
+  );
+  background-size: 250% 100%;
+  animation: shimmer-slide 3.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-text-hero,
+  .organigrama-border-glow,
+  .founder-border-glow,
+  .counter-border-glow,
+  .value-border-glow,
+  .area-border-glow,
+  .animate-scroll-x,
+  .firework-spark,
+  .digit-roll,
+  .float-slow,
+  .promo-glow,
+  .badge-shine {
+    animation: none;
+  }
+}
+
+/* Hide Lovable badge on all deployments */
+#lovable-badge {
+  display: none !important;
+}
+

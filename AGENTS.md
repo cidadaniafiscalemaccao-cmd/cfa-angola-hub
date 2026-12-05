@@ -1,0 +1,2 @@
+- Keep app-facing role-check helpers as `SECURITY INVOKER` and rely on callers' own-row role policies, so authenticated users cannot invoke privileged role-check functions.
+- Keep Vercel deployment rules in the root `vercel.json` and source-controlled static media under `public/media` so non-Lovable hosting remains portable.

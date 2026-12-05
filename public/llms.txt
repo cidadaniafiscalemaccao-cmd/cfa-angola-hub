@@ -1,0 +1,27 @@
+# CFA Angola — Cidadania Fiscal em Acção
+
+> Organização angolana dedicada à educação fiscal e literacia tributária juvenil. Slogan: "Educar para Tributar. Tributar para Desenvolver."
+
+O CFA Angola promove cidadania fiscal activa em Angola através de formação, olimpíadas fiscais, conteúdos educativos sobre AGT, IRT, IVA, NIF e Imposto Industrial. Site público multilingue (pt-AO, en, fr).
+
+## Páginas
+- [Início](/): Hero institucional, missão e impacto.
+- [Sobre](/sobre): História, missão, visão, valores e os 6 Fundadores.
+- [Áreas de Acção](/areas): Educação fiscal, literacia tributária, programas juvenis.
+- [Como Funciona](/como-funciona): Metodologia em 5 etapas do ciclo de impacto.
+- [Projectos](/projectos): Iniciativas activas e olimpíadas fiscais.
+- [Impacto](/impacto): Métricas, beneficiários e resultados.
+- [Galeria](/galeria): Arquivo institucional e olimpíadas.
+- [Conteúdos](/conteudo): Recursos educativos e narrativa institucional.
+- [Transparência](/transparencia): Relatórios e documentos de prestação de contas.
+- [Organigrama](/organigrama): Estrutura de governação (Assembleia Geral, Direcção Executiva).
+- [Apoie](/apoie): Como apoiar o CFA Angola.
+- [Contacto](/contacto): Formulário e canais oficiais.
+- [Recursos](/recursos): Downloads de identidade institucional.
+- [Links Úteis](/links-uteis): Directório de fiscalidade em Angola — legislação, impostos e taxas, Portal do Contribuinte, Ministério das Finanças, LEX.AO.
+- [FAQ](/faq): Perguntas frequentes.
+
+## Optional
+- [Política de Privacidade](/privacidade)
+- [Política de Cookies](/cookies)
+- [Termos de Uso](/termos)

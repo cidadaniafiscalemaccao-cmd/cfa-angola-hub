@@ -1,0 +1,1 @@
+ALTER TABLE public.impact_counters ADD COLUMN label_en TEXT, ADD COLUMN label_fr TEXT;
