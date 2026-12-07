@@ -11,4 +11,4 @@
 - [x] Allow both password-reset security event names.
 - [x] Resolve the public reCAPTCHA key from either supported environment name.
 - [x] Point Supabase configuration and the RSS feed at the current project.
-- [ ] Configure the public reCAPTCHA site key after the user provides it.
+- [x] Configure the public reCAPTCHA site key in the Supabase function environment.
