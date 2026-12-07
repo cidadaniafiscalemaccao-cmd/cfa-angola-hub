@@ -1,22 +1,11 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { ALLOWED_EVENTS } from "./event-types.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
 };
-
-const ALLOWED_EVENTS = new Set([
-  "login_failed",
-  "login_success",
-  "admin_route_access",
-  "admin_route_blocked",
-  "brute_force_lockout",
-  "form_submission",
-  "form_blocked",
-  "recaptcha_failed",
-  "rate_limit_exceeded",
-]);
 
 const ALLOWED_SEVERITY = new Set(["info", "warning", "critical"]);
 
